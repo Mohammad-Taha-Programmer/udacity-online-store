@@ -1,6 +1,16 @@
 import express, { Request, Response } from "express";
 import bodyParser from "body-parser";
 import dotenv from "dotenv";
+import databaseConnectionClient from "./database";
+
+databaseConnectionClient
+  .connect()
+  .then(() => {
+    console.log("Connected To The Database!");
+  })
+  .catch((error) => {
+    console.error("Error connecting to the database", error);
+  });
 
 const app: express.Application = express();
 const address: string = "127.0.0.0:3000";
