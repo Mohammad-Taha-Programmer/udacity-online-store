@@ -1,9 +1,13 @@
 import express, { Request, Response } from "express";
 import bodyParser from "body-parser";
 import dotenv from "dotenv";
-import databaseConnectionClient from "./database";
+import pool from "./database";
+import cors from "cors";
+import user_routes from "./handlers/users_handler";
+import productRoutes from "./handlers/products_handler";
+import orderRoutes from "./handlers/order_handler";
 
-databaseConnectionClient
+pool
   .connect()
   .then(() => {
     console.log("Connected To The Database!");
@@ -18,10 +22,17 @@ dotenv.config();
 const port = process.env.PORT || 3000;
 app.use(bodyParser.json());
 
-app.get("/", function (req: Request, res: Response) {
-  res.send("Hello World!");
+app.use(cors());
+
+app.get("/", function (_req: Request, res: Response) {
+  res.send("Storefront API is running");
 });
 
+user_routes(app);
+productRoutes(app);
+orderRoutes(app);
 app.listen(port, function () {
   console.log(`starting app on: ${address}`);
 });
+
+export default app;
